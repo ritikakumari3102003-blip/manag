@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Clone / X</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --twitter-blue: #1d9bf0;
+            --bg-black: #000000;
+            --border: #2f3336;
+            --text-main: #e7e9ea;
+            --text-sub: #71767b;
+            --hover: #181818;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+        body { background-color: var(--bg-black); color: var(--text-main); display: flex; justify-content: center; }
+
+        /* --- LAYOUT --- */
+        .container { display: flex; width: 100%; max-width: 1250px; min-height: 100vh; }
+
+        /* Left Sidebar */
+        nav {
+            width: 275px;
+            padding: 10px 20px;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            border-right: 1px solid var(--border);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 12px;
+            font-size: 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: fit-content;
+        }
+
+        .nav-link:hover { background: var(--hover); }
+        .nav-link.active { font-weight: bold; }
+        .logo { font-size: 30px; margin-bottom: 10px; padding-left: 12px; }
+
+        .tweet-btn {
+            background: var(--twitter-blue);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 17px;
+            margin-top: 20px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        /* Feed Section */
+        main {
+            flex: 1;
+            max-width: 600px;
+            border-right: 1px solid var(--border);
+        }
+
+        .feed-header {
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 10;
+        }
+
+        /* Create Tweet */
+        .create-tweet {
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-pic { width: 48px; height: 48px; border-radius: 50%; background: #333; }
+        .tweet-input-area { flex: 1; }
+        .tweet-input-area textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 20px;
+            resize: none;
+            outline: none;
+            padding-top: 10px;
+        }
+
+        .input-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+
+        .icons { color: var(--twitter-blue); display: flex; gap: 15px; }
+
+        /* Post Card */
+        .post {
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .post:hover { background: #080808; }
+
+        .post-content h4 { display: flex; gap: 5px; }
+        .post-content h4 span { color: var(--text-sub); font-weight: normal; }
+        .post-text { margin-top: 5px; line-height: 1.4; }
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            color: var(--text-sub);
+            max-width: 425px;
+        }
+
+        /* Right Sidebar */
+        .right-sidebar { width: 350px; padding: 10px 20px; }
+        .trending-box { background: #16181c; border-radius: 15px; padding: 15px; margin-top: 10px; }
+        .trend-item { margin-bottom: 15px; }
+        .trend-category { font-size: 13px; color: var(--text-sub); }
+        .trend-name { font-weight: bold; margin: 2px 0; }
+
+        @media (max-width: 1000px) {
+            nav { width: 80px; align-items: center; }
+            .nav-link span, .tweet-btn { display: none; }
+            .right-sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <div class="logo"><i class="fab fa-twitter"></i></div>
+            <div class="nav-link active"><i class="fas fa-home"></i> <span>Home</span></div>
+            <div class="nav-link"><i class="fas fa-hashtag"></i> <span>Explore</span></div>
+            <div class="nav-link"><i class="far fa-bell"></i> <span>Notifications</span></div>
+            <div class="nav-link"><i class="far fa-envelope"></i> <span>Messages</span></div>
+            <div class="nav-link"><i class="far fa-user"></i> <span>Profile</span></div>
+            <button class="tweet-btn">Post</button>
+        </nav>
+
+        <main>
+            <div class="feed-header">Home</div>
+            
+            <div class="create-tweet">
+                <div class="profile-pic"></div>
+                <div class="tweet-input-area">
+                    <textarea id="tweetInput" placeholder="What is happening?!" rows="2"></textarea>
+                    <div class="input-actions">
+                        <div class="icons">
+                            <i class="far fa-image"></i>
+                            <i class="fas fa-poll-h"></i>
+                            <i class="far fa-smile"></i>
+                            <i class="far fa-calendar-alt"></i>
+                        </div>
+                        <button class="tweet-btn" id="postTweet" style="padding: 8px 16px; margin: 0; font-size: 15px; opacity: 0.5;" disabled>Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedPosts">
+                <div class="post">
+                    <div class="profile-pic"></div>
+                    <div class="post-content">
+                        <h4>St. George Academy <span>@stgeorge · 2h</span></h4>
+                        <div class="post-text">Excited to announce our annual science fair next week! 🧪✨ #Education #Science</div>
+                        <div class="post-actions">
+                            <i class="far fa-comment"> 12</i>
+                            <i class="fas fa-retweet"> 5</i>
+                            <i class="far fa-heart" onclick="this.classList.toggle('fas'); this.style.color='red'"> 42</i>
+                            <i class="far fa-chart-bar"> 1.2k</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="right-sidebar">
+            <div class="trending-box">
+                <h3 style="margin-bottom: 15px;">What's happening</h3>
+                <div class="trend-item">
+                    <div class="trend-category">Trending in Technology</div>
+                    <div class="trend-name">#WebDevelopment</div>
+                    <div class="trend-category">10.5K posts</div>
+                </div>
+                <div class="trend-item">
+                    <div class="trend-category">Education · Trending</div>
+                    <div class="trend-name">St. George Academy</div>
+                    <div class="trend-category">5,234 posts</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script>
+        const tweetInput = document.getElementById('tweetInput');
+        const postBtn = document.getElementById('postTweet');
+        const feedPosts = document.getElementById('feedPosts');
+
+        // Logic to enable/disable button and expand textarea
+        tweetInput.addEventListener('input', () => {
+            if (tweetInput.value.trim().length > 0) {
+                postBtn.disabled = false;
+                postBtn.style.opacity = "1";
+            } else {
+                postBtn.disabled = true;
+                postBtn.style.opacity = "0.5";
+            }
+        });
+
+        // Simple post function
+        postBtn.addEventListener('click', () => {
+            const tweetText = tweetInput.value;
+            const newPost = document.createElement('div');
+            newPost.className = 'post';
+            newPost.innerHTML = `
+                <div class="profile-pic"></div>
+                <div class="post-content">
+                    <h4>Guest User <span>@guest · Just now</span></h4>
+                    <div class="post-text">${tweetText}</div>
+                    <div class="post-actions">
+                        <i class="far fa-comment"> 0</i>
+                        <i class="fas fa-retweet"> 0</i>
+                        <i class="far fa-heart" onclick="this.classList.toggle('fas'); this.style.color='red'"> 0</i>
+                        <i class="far fa-chart-bar"> 0</i>
+                    </div>
+                </div>
+            `;
+            feedPosts.prepend(newPost);
+            tweetInput.value = '';
+            postBtn.disabled = true;
+            postBtn.style.opacity = "0.5";
+        });
+    </script>
+</body>
+</html>

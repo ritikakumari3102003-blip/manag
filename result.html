@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results | St. George International Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --accent: #f39c12;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin: 0 20px; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- RESULTS SECTION --- */
+        .results-container { padding: 60px 8%; background: var(--light); min-height: 80vh; }
+        
+        .search-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .search-box h2 { color: var(--primary); margin-bottom: 20px; }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .input-group input {
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 60%;
+            outline-color: var(--primary);
+        }
+
+        .btn-search {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* --- RESULT CARD (HIDDEN BY DEFAULT) --- */
+        #studentResult {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 20px auto;
+            border-left: 8px solid var(--accent);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .result-table th, .result-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .grade-pill {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* --- FOOTER --- */
+        footer { background: var(--primary); color: white; padding: 70px 8% 20px; }
+        .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 25px; position: relative; }
+        .footer-col h4::after { content: ''; position: absolute; width: 50px; height: 2px; background: var(--accent); bottom: -10px; left: 0; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #bdc3c7; text-decoration: none; transition: 0.3s; }
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; color: #bdc3c7; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .input-group { flex-direction: column; }
+            .input-group input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> ST. GEORGE</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="results.html" style="color: var(--accent);">Results</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="results-container">
+        
+        <div class="search-box">
+            <i class="fas fa-file-signature" style="font-size: 3rem; color: var(--accent); margin-bottom: 15px;"></i>
+            <h2>Check Your Progress</h2>
+            <p>Enter your unique Roll Number to view the 2026 Mid-Term Examination results.</p>
+            <div class="input-group">
+                <input type="text" id="rollNumber" placeholder="Enter Roll Number (e.g. 101, 102)">
+                <button class="btn-search" onclick="checkResult()">Search Result</button>
+            </div>
+        </div>
+
+        <div id="studentResult">
+            <div class="result-header">
+                <div>
+                    <h3 id="studentName">Alex Thompson</h3>
+                    <p>Roll No: <span id="displayRoll">101</span> | Grade: 10-B</p>
+                </div>
+                <div style="text-align: right;">
+                    <p>Status: <b style="color: green;">PASSED</b></p>
+                    <p>GPA: <b id="gpa">3.8</b></p>
+                </div>
+            </div>
+
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Max Marks</th>
+                        <th>Obtained</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectBody">
+                    </tbody>
+            </table>
+            
+            <button class="btn-search" style="margin-top: 20px; background: #555;" onclick="window.print()">
+                <i class="fas fa-print"></i> Download Marksheet
+            </button>
+        </div>
+
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Examination Cell</h4>
+                <p style="color: #bdc3c7;">The Exam cell is responsible for fair assessment and timely publication of student performances.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Archives</h4>
+                <ul>
+                    <li><a href="#">2025 Finals</a></li>
+                    <li><a href="#">2024 Finals</a></li>
+                    <li><a href="#">Merit Lists</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Support</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> exams@stgeorge.edu</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 St. George International Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock Database of Students
+        const students = {
+            "101": {
+                name: "Alex Thompson",
+                gpa: "3.9",
+                marks: [
+                    { sub: "Mathematics", max: 100, obt: 95, grade: "A+" },
+                    { sub: "English", max: 100, obt: 88, grade: "A" },
+                    { sub: "Science", max: 100, obt: 92, grade: "A+" }
+                ]
+            },
+            "102": {
+                name: "Sarah Jenkins",
+                gpa: "3.7",
+                marks: [
+                    { sub: "Mathematics", max: 100, obt: 82, grade: "A" },
+                    { sub: "English", max: 100, obt: 94, grade: "A+" },
+                    { sub: "Science", max: 100, obt: 85, grade: "A" }
+                ]
+            }
+        };
+
+        function checkResult() {
+            const roll = document.getElementById('rollNumber').value;
+            const resultArea = document.getElementById('studentResult');
+            const tableBody = document.getElementById('subjectBody');
+
+            if (students[roll]) {
+                const data = students[roll];
+                document.getElementById('studentName').innerText = data.name;
+                document.getElementById('displayRoll').innerText = roll;
+                document.getElementById('gpa').innerText = data.gpa;
+
+                // Clear and fill table
+                tableBody.innerHTML = '';
+                data.marks.forEach(item => {
+                    tableBody.innerHTML += `
+                        <tr>
+                            <td>${item.sub}</td>
+                            <td>${item.max}</td>
+                            <td>${item.obt}</td>
+                            <td><span class="grade-pill">${item.grade}</span></td>
+                        </tr>
+                    `;
+                });
+
+                resultArea.style.display = 'block';
+                resultArea.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert("Roll Number not found. Please try 101 or 102.");
+                resultArea.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

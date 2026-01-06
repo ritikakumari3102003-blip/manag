@@ -1,0 +1,308 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. George International Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --accent: #f39c12;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li { margin: 0 20px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(26, 42, 108, 0.7), rgba(26, 42, 108, 0.7)), 
+                        url('http://googleusercontent.com/image_collection/image_retrieval/8544802691382218892_0');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; animation: fadeInUp 1s; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 30px; }
+
+        .cta-btn {
+            background: var(--accent);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover { transform: scale(1.05); background: #e67e22; }
+
+        /* --- FEATURES SECTION --- */
+        .section-title { text-align: center; padding: 60px 0 20px; font-size: 2.5rem; color: var(--primary); }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px 8%;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover { transform: translateY(-10px); }
+
+        .feature-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .feature-content { padding: 25px; }
+        .feature-content h3 { margin-bottom: 10px; color: var(--primary); }
+
+        /* --- MODERN FOOTER --- */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 70px 8% 20px;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 0;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #bdc3c7; text-decoration: none; transition: 0.3s; }
+        .footer-col ul li a:hover { color: white; padding-left: 5px; }
+
+        .social-links a {
+            display: inline-block;
+            height: 40px;
+            width: 40px;
+            background: rgba(255,255,255,0.1);
+            margin-right: 10px;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover { background: var(--accent); }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        .menu-icon { display: none; font-size: 24px; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-icon { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo"><i class="fas fa-graduation-cap"></i> ST. GEORGE</a>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="#">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="admission.html">Admission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Shape Your Future</h1>
+        <p>A leading institution dedicated to excellence in education, character building, and innovative learning.</p>
+        <a href="#admission" class="cta-btn">Apply Now 2024-25</a>
+    </header>
+
+    <h2 class="section-title" id="academics">Our Campus & Facilities</h2>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <img src="
+
+http://googleusercontent.com/image_collection/image_retrieval/16324038445569777776_0
+" alt="Classroom">
+            <div class="feature-content">
+                <h3>Smart Classrooms</h3>
+                <p>Interactive learning environments equipped with the latest educational technology.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <img src="
+
+http://googleusercontent.com/image_collection/image_retrieval/15971025865091211211_0
+" alt="Lab">
+            <div class="feature-content">
+                <h3>Science Labs</h3>
+                <p>Advanced laboratories for Physics, Chemistry, and Biology to foster inquiry.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <img src="http://googleusercontent.com/image_collection/image_retrieval/17613717399767725299_0" alt="Sports">
+            <div class="feature-content">
+                <h3>Athletics</h3>
+                <p>Olympic-sized track and various sports courts for holistic physical growth.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>About Us</h4>
+                <p style="color: #bdc3c7;">St. George Academy provides a nurturing environment where students are encouraged to reach their full potential.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="calender.html">School Calendar</a></li>
+                    <li><a href="online potal.html">Online Portal</a></li>
+                    <li><a href="result.html">Exam Results</a></li>
+                    <li><a href="career.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Education Lane, NY</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> info@stgeorge.edu</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="facebook.html"><i class="fab fa-facebook-f"></i></a>
+                    <a href="twitter.html"><i class="fab fa-twitter"></i></a>
+                    <a href="instagram.html"><i class="fab fa-instagram"></i></a>
+                    <a href="linkedin.html"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 St. George International Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navMenu');
+            if (nav.style.display === 'flex') {
+                nav.style.display = 'none';
+            } else {
+                nav.style.display = 'flex';
+                nav.style.flexDirection = 'column';
+                nav.style.position = 'absolute';
+                nav.style.top = '60px';
+                nav.style.left = '0';
+                nav.style.width = '100%';
+                nav.style.background = 'white';
+            }
+        }
+    </script>
+</body>
+</html>

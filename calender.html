@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Calendar | St. George International Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --accent: #f39c12;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin: 0 20px; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- CALENDAR LAYOUT --- */
+        .calendar-container {
+            padding: 50px 8%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            background: var(--light);
+            min-height: 80vh;
+        }
+
+        /* Interactive Calendar Styling */
+        .calendar-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h2 { color: var(--primary); }
+
+        .btn-nav {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .day-name { font-weight: bold; color: var(--accent); padding-bottom: 10px; }
+        .day {
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .day:hover { background: var(--accent); color: white; }
+        .today { background: var(--primary) !important; color: white; font-weight: bold; }
+
+        /* Events Sidebar */
+        .events-sidebar {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .events-sidebar h3 { color: var(--primary); margin-bottom: 20px; border-bottom: 2px solid var(--accent); display: inline-block; }
+
+        .event-item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .event-date { color: var(--accent); font-weight: bold; font-size: 0.9rem; }
+        .event-name { font-weight: 600; color: var(--dark); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--primary); color: white; padding: 70px 8% 20px; }
+        .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 25px; position: relative; }
+        .footer-col h4::after { content: ''; position: absolute; width: 50px; height: 2px; background: var(--accent); bottom: -10px; left: 0; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #bdc3c7; text-decoration: none; transition: 0.3s; }
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; color: #bdc3c7; }
+
+        @media (max-width: 992px) {
+            .calendar-container { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> ST. GEORGE</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="calendar.html" style="color: var(--accent);">Calendar</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="calendar-container">
+        
+        <div class="calendar-box">
+            <div class="calendar-header">
+                <button class="btn-nav" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                <h2 id="monthYear">January 2026</h2>
+                <button class="btn-nav" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="calendar-grid" id="calendarGrid">
+                </div>
+        </div>
+
+        <div class="events-sidebar">
+            <h3>Upcoming Events</h3>
+            
+            <div class="event-item">
+                <p class="event-date">Jan 15, 2026</p>
+                <p class="event-name">Spring Semester Orientation</p>
+            </div>
+
+            <div class="event-item">
+                <p class="event-date">Feb 05, 2026</p>
+                <p class="event-name">Founder's Day Celebration</p>
+            </div>
+
+            <div class="event-item">
+                <p class="event-date">Feb 20, 2026</p>
+                <p class="event-name">Inter-School Sports Meet</p>
+            </div>
+
+            <div class="event-item">
+                <p class="event-date">Mar 12, 2026</p>
+                <p class="event-name">Parent-Teacher Meeting</p>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>About Us</h4>
+                <p style="color: #bdc3c7;">A nurturing environment dedicated to academic excellence and character development.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="admission.html">Admissions</a></li>
+                    <li><a href="#">School Rules</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Education Lane, NY</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> info@stgeorge.edu</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 St. George International Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const monthYear = document.getElementById('monthYear');
+        const calendarGrid = document.getElementById('calendarGrid');
+        const prevMonth = document.getElementById('prevMonth');
+        const nextMonth = document.getElementById('nextMonth');
+
+        let currentDate = new Date();
+
+        function renderCalendar() {
+            calendarGrid.innerHTML = '';
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            const firstDayOfMonth = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const monthNames = ["January", "February", "March", "April", "May", "June", 
+                                "July", "August", "September", "October", "November", "December"];
+            monthYear.innerText = `${monthNames[month]} ${year}`;
+
+            // Day Names
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            days.forEach(day => {
+                const dayNameDiv = document.createElement('div');
+                dayNameDiv.classList.add('day-name');
+                dayNameDiv.innerText = day;
+                calendarGrid.appendChild(dayNameDiv);
+            });
+
+            // Blank spaces for previous month
+            for (let i = 0; i < firstDayOfMonth; i++) {
+                const emptyDiv = document.createElement('div');
+                calendarGrid.appendChild(emptyDiv);
+            }
+
+            // Actual Days
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.classList.add('day');
+                dayDiv.innerText = i;
+                
+                // Highlight today
+                const today = new Date();
+                if (i === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                    dayDiv.classList.add('today');
+                }
+                
+                calendarGrid.appendChild(dayDiv);
+            }
+        }
+
+        prevMonth.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        nextMonth.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        renderCalendar();
+    </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | St. George International Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --accent: #f39c12;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin: 0 20px; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- CAREER HERO --- */
+        .career-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 8%;
+            text-align: center;
+            color: white;
+        }
+
+        /* --- JOB OPENINGS --- */
+        .jobs-section { padding: 60px 8%; background: var(--light); }
+        .section-title { text-align: center; margin-bottom: 40px; color: var(--primary); }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .job-card:hover { transform: scale(1.01); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+        .job-info h3 { color: var(--primary); margin-bottom: 5px; }
+        .job-tag { background: #e8f5e9; color: #2e7d32; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+
+        .apply-btn {
+            background: var(--accent);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* --- APPLICATION FORM --- */
+        .application-form-container {
+            padding: 80px 8%;
+            max-width: 800px;
+            margin: auto;
+            display: none; /* Hidden until "Apply" is clicked */
+        }
+
+        .form-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--primary);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; outline: none;
+        }
+
+        .submit-career {
+            background: var(--primary); color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; font-weight: 700; cursor: pointer;
+        }
+
+        /* --- FOOTER --- */
+        footer { background: var(--primary); color: white; padding: 70px 8% 20px; }
+        .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 25px; position: relative; }
+        .footer-col h4::after { content: ''; position: absolute; width: 50px; height: 2px; background: var(--accent); bottom: -10px; left: 0; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #bdc3c7; text-decoration: none; }
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; color: #bdc3c7; }
+
+        @media (max-width: 768px) {
+            .job-card { flex-direction: column; text-align: center; gap: 20px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> ST. GEORGE</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="careers.html" style="color: var(--accent);">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="career-hero">
+        <h1>Join Our Team</h1>
+        <p>Help us shape the future of the next generation of leaders.</p>
+    </header>
+
+    <section class="jobs-section" id="jobList">
+        <h2 class="section-title">Current Openings</h2>
+        
+        <div class="job-card">
+            <div class="job-info">
+                <h3>Senior Mathematics Teacher</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Main Campus | <span class="job-tag">Full-Time</span></p>
+            </div>
+            <button class="apply-btn" onclick="showForm('Senior Mathematics Teacher')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+            <div class="job-info">
+                <h3>Primary Grade Educator</h3>
+                <p><i class="fas fa-map-marker-alt"></i> West Wing | <span class="job-tag">Full-Time</span></p>
+            </div>
+            <button class="apply-btn" onclick="showForm('Primary Grade Educator')">Apply Now</button>
+        </div>
+
+        <div class="job-card">
+            <div class="job-info">
+                <h3>School Administrative Assistant</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Office | <span class="job-tag">Contract</span></p>
+            </div>
+            <button class="apply-btn" onclick="showForm('Administrative Assistant')">Apply Now</button>
+        </div>
+    </section>
+
+    <section class="application-form-container" id="applicationForm">
+        <div class="form-card">
+            <h2 id="jobTitleDisplay" style="color: var(--primary); margin-bottom: 20px;">Apply for Position</h2>
+            <form id="careerForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Years of Experience</label>
+                    <input type="number" min="0" placeholder="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Upload Resume (Link)</label>
+                    <input type="url" placeholder="Link to your Google Drive/Dropbox PDF" required>
+                </div>
+                <div class="form-group">
+                    <label>Cover Letter</label>
+                    <textarea rows="4" placeholder="Tell us why you're a great fit..."></textarea>
+                </div>
+                <button type="submit" class="submit-career">Submit Application</button>
+                <button type="button" onclick="hideForm()" style="background:none; border:none; color:grey; cursor:pointer; width:100%; margin-top:10px;">Back to listings</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>About Us</h4>
+                <p style="color: #bdc3c7;">A nurturing environment dedicated to academic excellence and character development.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Work With Us</h4>
+                <ul>
+                    <li><a href="#">Staff Benefits</a></li>
+                    <li><a href="#">HR Policies</a></li>
+                    <li><a href="#">Training</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Education Lane, NY</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> hr@stgeorge.edu</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 St. George International Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showForm(title) {
+            document.getElementById('jobList').style.display = 'none';
+            document.getElementById('applicationForm').style.display = 'block';
+            document.getElementById('jobTitleDisplay').innerText = "Apply for: " + title;
+            window.scrollTo(0,0);
+        }
+
+        function hideForm() {
+            document.getElementById('jobList').style.display = 'block';
+            document.getElementById('applicationForm').style.display = 'none';
+        }
+
+        document.getElementById('careerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Application received! Our HR department will contact you if your profile is shortlisted.');
+            this.reset();
+            hideForm();
+        });
+    </script>
+</body>
+</html>

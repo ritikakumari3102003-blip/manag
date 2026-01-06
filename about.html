@@ -1,0 +1,241 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | St. George International Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --accent: #f39c12;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- NAVIGATION (CONSISTENT) --- */
+        nav {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li { margin: 0 20px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- ABOUT HERO --- */
+        .about-hero {
+            background: linear-gradient(rgba(26, 42, 108, 0.8), rgba(26, 42, 108, 0.8)), 
+                        url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .about-hero h1 { font-size: 3.5rem; }
+
+        /* --- MISSION & VISION --- */
+        .about-section {
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-content { flex: 1; min-width: 300px; }
+        .about-image { flex: 1; min-width: 300px; }
+        .about-image img { width: 100%; border-radius: 15px; box-shadow: 20px 20px 0 var(--accent); }
+
+        .about-content h2 { color: var(--primary); font-size: 2.5rem; margin-bottom: 20px; }
+        .about-content p { color: #555; line-height: 1.8; margin-bottom: 20px; }
+
+        /* --- PRINCIPAL'S MESSAGE --- */
+        .principal-box {
+            background: var(--light);
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .principal-card {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .principal-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--accent);
+        }
+
+        .principal-card blockquote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        /* --- FOOTER (CONSISTENT) --- */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 70px 8% 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 25px; position: relative; }
+        .footer-col h4::after { content: ''; position: absolute; width: 50px; height: 2px; background: var(--accent); bottom: -10px; left: 0; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #bdc3c7; text-decoration: none; transition: 0.3s; }
+        .footer-col ul li a:hover { color: white; padding-left: 5px; }
+
+        .social-links a {
+            display: inline-block; height: 40px; width: 40px;
+            background: rgba(255,255,255,0.1); margin-right: 10px;
+            text-align: center; line-height: 40px; border-radius: 50%;
+            color: white; transition: 0.3s;
+        }
+
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; color: #bdc3c7; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about-hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> ST. GEORGE</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" style="color: var(--accent);">About</a></li>
+            <li><a href="admission.html">Admission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="about-hero">
+        <h1>Our Story & Legacy</h1>
+        <p>Providing quality education since 1995</p>
+    </header>
+
+    <section class="about-section">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756ebafe3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="School History">
+        </div>
+        <div class="about-content">
+            <h2>Educational Excellence</h2>
+            <p>St. George International Academy was founded on the belief that every child possesses unique talents. Over the last three decades, we have grown from a small neighborhood school into a globally recognized institution.</p>
+            <p>Our mission is to empower students with the knowledge, skills, and character necessary to succeed in an ever-changing world. We combine a rigorous academic curriculum with a wide array of extracurricular activities.</p>
+        </div>
+    </section>
+
+    <section class="principal-box">
+        <div class="principal-card">
+            <img src="https://images.unsplash.com/photo-1544168190-79c17527004f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Principal" class="principal-img">
+            <h2>Message from the Principal</h2>
+            <blockquote>
+                "Education is not the filling of a pail, but the lighting of a fire. At St. George, we strive to ignite curiosity and foster a lifelong love for learning in every student who walks through our gates."
+            </blockquote>
+            <strong>- Dr. Elizabeth Vance</strong>
+            <p>Principal, St. George International Academy</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>About Us</h4>
+                <p style="color: #bdc3c7;">A nurturing environment dedicated to academic excellence and character development for the leaders of tomorrow.</p>
+            </div>
+            <div class="footer-col">
+                <h4>School Sections</h4>
+                <ul>
+                    <li><a href="#">Primary School</a></li>
+                    <li><a href="#">Middle School</a></li>
+                    <li><a href="#">High School</a></li>
+                    <li><a href="#">Sports Academy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Education Lane, NY</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> info@stgeorge.edu</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 St. George International Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
